@@ -38,8 +38,11 @@ Note: This script will:
   4. Run cargo generate-lockfile to update Cargo.lock
   5. Generate/update CHANGELOG.md using git-cliff
   6. Commit (signed), push the release branch, and create a PR
-  After the PR is merged, create the release with:
-    gh release create vX.Y.Z --target main --generate-notes
+  After the PR is merged, create and push the tag:
+    git checkout main && git pull
+    git tag vX.Y.Z && git push origin vX.Y.Z
+  This triggers the release workflow which publishes to crates.io
+  and creates the GitHub Release automatically.
 
 Requirements:
   - git-cliff must be installed (cargo install git-cliff)
@@ -342,11 +345,15 @@ Changes:
     print_info "Pull request created: ${pr_url}"
     echo ""
     print_info "After the PR is merged:"
-    print_info "  1. Create the release (this also creates a signed tag on GitHub):"
-    print_info "     gh release create v$new_version --target main --title 'Release v$new_version' --generate-notes"
-    print_info "  2. Fetch the tag locally and publish:"
-    print_info "     git checkout main && git pull --tags"
-    print_info "     ./publish.sh"
+    print_info "  1. Checkout main and pull:"
+    print_info "     git checkout main && git pull"
+    print_info "  2. Create and push the tag (triggers the release workflow):"
+    print_info "     git tag v$new_version && git push origin v$new_version"
+    print_info ""
+    print_info "  The release workflow will automatically:"
+    print_info "    - Run CI (format, clippy, feature-matrix, coverage)"
+    print_info "    - Publish all crates to crates.io via Trusted Publishing"
+    print_info "    - Create the GitHub Release with generated notes"
 }
 
 main "$@"

@@ -1,0 +1,159 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: write
+  attestations: write
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/iab-specs.yml
+
+  publish:
+    name: Publish to crates.io
+    runs-on: ubuntu-latest
+    needs: [ci]
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - run: rustup toolchain install stable --profile minimal
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Authenticate with crates.io
+        uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+
+      - name: Verify tag matches workspace version
+        run: |
+          TAG="${GITHUB_REF#refs/tags/v}"
+          VERSION=$(grep -A5 '^\[workspace\.package\]' Cargo.toml | grep 'version' | head -1 | sed 's/.*"\(.*\)".*/\1/')
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::Tag v${TAG} does not match workspace version ${VERSION}"
+            exit 1
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: "Publish iab-specs-core [group 1]"
+        run: cargo publish -p iab-specs-core
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-adcom [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-adcom
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-ads_txt [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-ads_txt
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-sellers_json [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-sellers_json
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-artb [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-artb
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-agentic_audience [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-agentic_audience
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-agentic_direct [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-agentic_direct
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-openrtb_native [group 2]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-openrtb_native
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-openrtb [group 3]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-openrtb
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-app_ads_txt [group 3]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-app_ads_txt
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-buyer_agent [group 3]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-buyer_agent
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-seller_agent [group 3]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-seller_agent
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs-registry_agent [group 3]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs-registry_agent
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+      - name: "Publish iab-specs [group 4]"
+        run: |
+          sleep 30
+          cargo publish -p iab-specs
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    needs: [publish]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "Release ${TAG}" \
+            --generate-notes
