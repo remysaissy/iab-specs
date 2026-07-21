@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Agentic RTB Framework 1.0 support for the iab-specs ecosystem."
 keywords = ["iab", "artb", "agentic-rtb", "openrtb", "bidstream"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1" }
 serde = { workspace = true }

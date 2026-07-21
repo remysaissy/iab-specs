@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Rust implementation of IAB Agentic Direct v2.1. OpenDirect + A2A Protocol for autonomous agent-to-agent advertising transactions with JSON-RPC 2.0. Part of the iab-specs ecosystem."
 keywords = ["iab", "agentic-direct", "opendirect", "a2a-protocol", "advertising"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1", features = ["serde_json"] }
 serde = { workspace = true }

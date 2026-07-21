@@ -13,6 +13,7 @@
 //! The Registry Agent framework provides a structured interface for autonomous agents
 //! to register, discover, and establish trust relationships through registry-based
 //! lifecycle management and search capabilities.
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 pub use iab_specs_core::{DefaultExt, Error, Extension, Result};
 

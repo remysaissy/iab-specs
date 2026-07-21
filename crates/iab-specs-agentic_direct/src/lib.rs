@@ -13,6 +13,7 @@
 //! Agentic Direct enables direct, agent-to-agent communication for programmatic
 //! advertising transactions. It extends OpenDirect v2.1 with A2A protocol support
 //! and JSON-RPC 2.0 message routing.
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 pub use iab_specs_core::{DefaultExt, Error, Extension, Result};
 

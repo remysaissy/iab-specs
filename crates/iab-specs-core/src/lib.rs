@@ -5,6 +5,7 @@
 //! - [`DefaultExt`] type alias (`Vec<u8>`) for opaque byte extensions
 //! - [`Error`] and [`Result`] types for error handling
 //! - [`slice_up_to!`] macro for safe string slicing
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 mod errors;
 mod extension;

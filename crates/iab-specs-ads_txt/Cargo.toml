@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Ads.txt 1.1 support for the iab-specs ecosystem."
 keywords = ["iab", "adstxt", "ads-txt", "advertising", "publishers"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1" }
 serde = { workspace = true }

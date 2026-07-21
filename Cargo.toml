@@ -53,6 +53,9 @@ keywords = [
     "adcom"
 ]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "crates/iab-specs-core", version = "0.5.1" }
 iab-specs-adcom = { path = "crates/iab-specs-adcom", version = "0.5.1", optional = true }

@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Core types, traits, and error handling for the iab-specs ecosystem. Provides the Extension trait, error types, and shared utilities used by all iab-specs sub-crates."
 keywords = ["iab", "advertising", "adtech", "core", "serde"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true, optional = true }

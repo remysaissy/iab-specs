@@ -13,6 +13,7 @@
 //! The Seller Agent framework provides a structured interface for autonomous agents
 //! to manage seller-side inventory, optimize pricing strategies, and execute
 //! programmatic workflows through order management and state machines.
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 pub use iab_specs_core::{DefaultExt, Error, Extension, Result};
 

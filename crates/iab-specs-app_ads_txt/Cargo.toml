@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Rust implementation of IAB App-ads.txt 1.0 specification. Parse and generate Authorized Digital Sellers declarations for mobile and CTV apps. Part of the iab-specs ecosystem."
 keywords = ["iab", "app-ads-txt", "appadstxt", "mobile-advertising", "ctv"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1" }
 iab-specs-ads_txt = { path = "../iab-specs-ads_txt", version = "0.5.1" }
