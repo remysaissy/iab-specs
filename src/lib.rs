@@ -114,6 +114,7 @@
 //! ```
 //!
 //! For complete documentation and more examples, see the [`Extension`] trait documentation.
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 // Always re-export core
 pub use iab_specs_core::*;

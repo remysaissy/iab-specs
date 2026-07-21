@@ -9,6 +9,9 @@ authors.workspace = true
 description = "AdCOM 1.0 enumerations and common objects for the iab-specs ecosystem."
 keywords = ["iab", "adcom", "advertising", "openrtb", "enumerations"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1" }
 serde = { workspace = true }

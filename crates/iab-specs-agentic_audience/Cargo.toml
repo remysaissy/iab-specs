@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Rust implementation of IAB Agentic Audience v1.0 (Draft). Embedding exchange protocol for agent-to-agent audience targeting. Part of the iab-specs ecosystem."
 keywords = ["iab", "agentic-audience", "embeddings", "audience-targeting", "advertising"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1", features = ["serde_json"] }
 serde = { workspace = true }

@@ -12,6 +12,7 @@
 //! Agentic Audience enables embedding-based audience targeting between autonomous
 //! agents. It defines transport envelopes, scoring protocols, and OpenRTB bid
 //! stream extensions for embedding exchange.
+#![cfg_attr(docsrs, feature(doc_auto_cfg))]
 
 pub use iab_specs_core::{DefaultExt, Error, Extension, Result};
 

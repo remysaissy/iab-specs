@@ -9,6 +9,9 @@ authors.workspace = true
 description = "Rust implementation of IAB OpenRTB Native Ads 1.2 specification. Asset-based native ad requests and responses with event tracking. Part of the iab-specs ecosystem."
 keywords = ["iab", "openrtb-native", "native-ads", "advertising", "openrtb"]
 
+[package.metadata.docs.rs]
+all-features = true
+
 [dependencies]
 iab-specs-core = { path = "../iab-specs-core", version = "0.5.1" }
 serde = { workspace = true }
